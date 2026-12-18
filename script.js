@@ -13,13 +13,20 @@ updateTime();
 const canvas = document.getElementById('matrixCanvas');
 const ctx = canvas.getContext('2d');
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
 const letters = "0123456789";
 const fontSize = 20;
-const columns = canvas.width / fontSize;
-const drops = Array(Math.floor(columns)).fill(1);
+let columns = 0;
+let drops = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.ceil(canvas.width / fontSize);
+    const maxRows = Math.ceil(canvas.height / fontSize);
+    drops = Array.from({ length: columns }, () => Math.floor(Math.random() * maxRows));
+}
+
+resizeCanvas();
 
 // Default colors
 let bgColor = 'black';
@@ -47,22 +54,21 @@ function drawMatrix() {
 setInterval(drawMatrix, 50);
 
 // Resize canvas
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
+window.addEventListener('resize', resizeCanvas);
 
 // ====== Day / Night Buttons ======
 document.getElementById('dayBtn').addEventListener('click', () => {
     bgColor = 'white';
     textColor = 'black';
+    document.body.style.background = 'white';
     document.querySelector('.time-container').style.color = 'black';
-    document.querySelector('.time-container').style.textShadow = '0 0 10px #000, 0 0 20px #000';
+    document.querySelector('.time-container').style.textShadow = '0 0 10px rgba(0,0,0,0.35)';
 });
 
 document.getElementById('nightBtn').addEventListener('click', () => {
     bgColor = 'black';
     textColor = '#0f0';
+    document.body.style.background = 'black';
     document.querySelector('.time-container').style.color = 'white';
     document.querySelector('.time-container').style.textShadow = '0 0 10px #0f0, 0 0 20px #0f0';
 });

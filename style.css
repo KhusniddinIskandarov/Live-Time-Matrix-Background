@@ -54,11 +54,14 @@ canvas {
 
 #dayBtn {
   background: white;
-  color: #00ffff; /* Hack rang */
+  color: #0f172a;
+  border: 1px solid #0f172a;
+  font-weight: bold;
 }
 
 #nightBtn {
   background: black;
   color: #0f0;
   border: 1px solid #0f0;
+  font-weight: bold;
 }
